@@ -1,32 +1,94 @@
+<div align="center">
+
 # Spotify MCP Server
 
-A comprehensive, production-ready Model Context Protocol (MCP) server for Spotify that provides **51 granular tools** perfect for building dynamic HUDs, music visualizers, and AI-powered music control interfaces.
+**A comprehensive, production-ready Model Context Protocol (MCP) server for Spotify**
 
-## Features
+Provides 51 granular tools perfect for building dynamic HUDs, music visualizers, and AI-powered music control interfaces
 
-- 🎵 **16 Granular Track Info Tools** - Individual tools for artist, track name, album, duration, progress, time remaining, artwork, and more
-- 🔊 **6 Device Management Tools** - Get device name, type, volume, ID, and active status individually
-- ⏯️ **5 Playback State Tools** - Individual tools for play state, shuffle, repeat mode, and context
-- 🎛️ **7 Playback Control Tools** - Play, pause, next, previous, seek, shuffle, and repeat
-- 📊 **2 Bulk State Tools** - Get complete playback state or track info in one call
-- 🔍 **5 Search & Discovery Tools** - Search tracks, albums, artists, and get detailed info
-- 📚 **5 Library Management Tools** - Manage saved tracks and playlists
-- 🎼 **3 Queue Management Tools** - View queue, add tracks, and see recently played
-- 🔧 **2 Volume & Device Control Tools** - Set volume and transfer playback
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue)](https://www.typescriptlang.org/)
+[![MCP SDK](https://img.shields.io/badge/MCP%20SDK-1.0.1-purple)](https://github.com/modelcontextprotocol/sdk)
 
-**Total: 51 Tools** designed for maximum flexibility and HUD customizability!
+</div>
 
-## Why Granular Tools?
+---
 
-This MCP server is specifically designed for **dynamic HUD applications** where you need individual data points. Instead of parsing large JSON responses, each tool returns exactly what you need:
+<div align="center">
 
-- `spotify_get_track_name` → Just the track name
-- `spotify_get_artist_name` → Just the artist
-- `spotify_get_time_remaining_formatted` → Just "3:24" for a countdown timer
-- `spotify_get_track_progress_percentage` → Just "67" for a progress bar
-- `spotify_is_playing` → Just "true" or "false" for button states
+## Why This MCP Server?
 
-This makes it perfect for integrating with HUD systems that need real-time, specific data without overhead.
+</div>
+
+<div align="center">
+
+This MCP server is specifically designed for **dynamic HUD applications** where you need individual data points.
+Instead of parsing large JSON responses, each tool returns exactly what you need.
+
+</div>
+
+<div align="center">
+
+| Use Case | Traditional Approach | This Server |
+|----------|---------------------|-------------|
+| Get track name | Parse JSON → Extract `item.name` | `spotify_get_track_name` → Direct value |
+| Get artist | Parse JSON → Extract `item.artists[0].name` | `spotify_get_artist_name` → Direct value |
+| Show countdown timer | Parse JSON → Calculate remaining time → Format | `spotify_get_time_remaining_formatted` → "3:24" |
+| Progress bar | Parse JSON → Calculate percentage | `spotify_get_track_progress_percentage` → "67" |
+| Play/pause button | Parse JSON → Check `is_playing` | `spotify_is_playing` → "true" or "false" |
+
+</div>
+
+---
+
+<div align="center">
+
+## Complete Tool Coverage
+
+**51 tools organized into 9 categories for maximum flexibility**
+
+</div>
+
+<div align="center">
+
+| Category | Tool Count | Description |
+|----------|------------|-------------|
+| Bulk State Tools | 2 | Get complete playback state or track info in one call |
+| Granular Track Info | 16 | Individual tools for artist, track name, album, duration, progress, artwork, and more |
+| Granular Device Info | 6 | Get device name, type, volume, ID, and active status individually |
+| Granular Playback State | 5 | Individual tools for play state, shuffle, repeat mode, and context |
+| Playback Control | 7 | Play, pause, next, previous, seek, shuffle, and repeat controls |
+| Volume & Device Control | 2 | Set volume and transfer playback between devices |
+| Queue Management | 3 | View queue, add tracks, and see recently played |
+| Search & Discovery | 5 | Search tracks, albums, artists, and get detailed information |
+| Library Management | 5 | Manage saved tracks and playlists |
+
+</div>
+
+---
+
+<div align="center">
+
+## Key Features
+
+</div>
+
+<div align="center">
+
+| Feature | Status | Description |
+|---------|--------|-------------|
+| Granular Data Access | ✅ | 51 specialized tools for precise data retrieval |
+| HUD Optimized | ✅ | Returns plain text values perfect for UI components |
+| Production Ready | ✅ | Comprehensive error handling and automatic token refresh |
+| Full Test Coverage | ✅ | 94 tests covering all 51 tools and edge cases |
+| Type Safe | ✅ | Built with TypeScript and Zod schema validation |
+| OAuth Authentication | ✅ | Automatic token management and refresh |
+| Zero Dependencies | ✅ | Only requires Node.js 18+ and Spotify account |
+
+</div>
+
+---
 
 ## Installation
 
@@ -113,9 +175,11 @@ Use stdio transport with the command:
 node /path/to/spotify-mcp-server/dist/index.js
 ```
 
+---
+
 ## Usage
 
-Once configured, restart your MCP client and you'll have access to all 49 tools!
+Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 ### Example Queries
 
@@ -136,9 +200,28 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 - "Search for tracks by The Beatles" → Uses `spotify_search`
 - "Add this song to my library" → Uses `spotify_save_track`
 
-## Complete Tool Reference
+---
 
-### 🎵 Granular Track Info Tools (16)
+<div align="center">
+
+## Complete API Reference
+
+</div>
+
+### Bulk State Tools (2)
+
+<div align="center">
+
+| Tool | Returns | Use Case |
+|------|---------|----------|
+| `spotify_get_playback_state` | Complete playback state (JSON) | Get all playback info at once |
+| `spotify_get_current_track` | Complete track info (JSON) | Get all track info at once |
+
+</div>
+
+### Granular Track Info Tools (16)
+
+<div align="center">
 
 | Tool | Returns | Perfect For |
 |------|---------|-------------|
@@ -159,7 +242,11 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 | `spotify_get_track_explicit` | "true" or "false" | Explicit content indicator |
 | `spotify_get_track_popularity` | Popularity 0-100 | Track metrics |
 
-### 🔊 Granular Device Tools (6)
+</div>
+
+### Granular Device Tools (6)
+
+<div align="center">
 
 | Tool | Returns | Perfect For |
 |------|---------|-------------|
@@ -170,7 +257,11 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 | `spotify_is_device_active` | "true" or "false" | Active device indicator |
 | `spotify_get_available_devices` | All devices (JSON) | Device selection |
 
-### ⏯️ Granular Playback State Tools (5)
+</div>
+
+### Granular Playback State Tools (5)
+
+<div align="center">
 
 | Tool | Returns | Perfect For |
 |------|---------|-------------|
@@ -180,7 +271,11 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 | `spotify_get_context_type` | Context type | Playlist/album indicators |
 | `spotify_get_context_uri` | Context URI | Context switching |
 
-### 🎛️ Playback Control Tools (7)
+</div>
+
+### Playback Control Tools (7)
+
+<div align="center">
 
 | Tool | Parameters | Description |
 |------|------------|-------------|
@@ -192,14 +287,34 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 | `spotify_set_shuffle` | state (bool), device_id? | Toggle shuffle |
 | `spotify_set_repeat` | state (track/context/off), device_id? | Set repeat mode |
 
-### 📊 Bulk State Tools (2)
+</div>
 
-| Tool | Returns | Description |
-|------|---------|-------------|
-| `spotify_get_playback_state` | Complete playback state (JSON) | All playback info at once |
-| `spotify_get_current_track` | Complete track info (JSON) | All track info at once |
+### Volume & Device Control Tools (2)
 
-### 🔍 Search & Discovery Tools (5)
+<div align="center">
+
+| Tool | Parameters | Description |
+|------|------------|-------------|
+| `spotify_set_volume` | volume_percent (0-100), device_id? | Set playback volume |
+| `spotify_transfer_playback` | device_id, play? | Transfer playback to device |
+
+</div>
+
+### Queue Management Tools (3)
+
+<div align="center">
+
+| Tool | Parameters | Description |
+|------|------------|-------------|
+| `spotify_get_queue` | - | Get current playback queue |
+| `spotify_add_to_queue` | uri, device_id? | Add track to queue |
+| `spotify_get_recently_played` | limit? | Get recently played tracks |
+
+</div>
+
+### Search & Discovery Tools (5)
+
+<div align="center">
 
 | Tool | Parameters | Description |
 |------|------------|-------------|
@@ -209,7 +324,11 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 | `spotify_get_artist_info` | artist_id | Get detailed artist information |
 | `spotify_get_artist_top_tracks` | artist_id, market? | Get artist's top tracks |
 
-### 📚 Library Management Tools (5)
+</div>
+
+### Library Management Tools (5)
+
+<div align="center">
 
 | Tool | Parameters | Description |
 |------|------------|-------------|
@@ -219,20 +338,9 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 | `spotify_get_playlists` | limit?, offset? | Get user's playlists |
 | `spotify_get_playlist` | playlist_id | Get playlist details |
 
-### 🎼 Queue Management Tools (3)
+</div>
 
-| Tool | Parameters | Description |
-|------|------------|-------------|
-| `spotify_get_queue` | - | Get current playback queue |
-| `spotify_add_to_queue` | uri, device_id? | Add track to queue |
-| `spotify_get_recently_played` | limit? | Get recently played tracks |
-
-### 🔧 Volume & Device Control Tools (2)
-
-| Tool | Parameters | Description |
-|------|------------|-------------|
-| `spotify_set_volume` | volume_percent (0-100), device_id? | Set playback volume |
-| `spotify_transfer_playback` | device_id, play? | Transfer playback to device |
+---
 
 ## Architecture
 
@@ -244,7 +352,8 @@ spotify-mcp-server/
 │   │   └── token-manager.ts      # Token storage and refresh
 │   ├── tools/
 │   │   └── spotify-api.ts        # Spotify API wrapper
-│   └── index.ts                  # Main MCP server with all 49 tools
+│   └── index.ts                  # Main MCP server with all 51 tools
+├── tests/                        # Comprehensive test suite (94 tests)
 ├── dist/                         # Compiled JavaScript (generated)
 ├── package.json
 ├── tsconfig.json
@@ -252,12 +361,16 @@ spotify-mcp-server/
 └── .env                          # Your credentials (not committed)
 ```
 
+---
+
 ## Token Management
 
 - Tokens are stored in `spotify-tokens.json` (automatically created)
 - Access tokens are **automatically refreshed** when they expire
 - You only need to run `npm run auth` once (or if tokens are revoked)
 - Tokens persist across server restarts
+
+---
 
 ## Error Handling
 
@@ -268,7 +381,17 @@ The server provides clear, actionable error messages:
 - **404 Not Found** → No active device or track
 - **429 Rate Limit** → Too many requests, wait a moment
 
+---
+
 ## Development
+
+### Run Tests
+
+```bash
+npm test              # Run all tests
+npm run test:watch    # Watch mode
+npm run test:coverage # Coverage report
+```
 
 ### Run Linter
 
@@ -286,6 +409,8 @@ npm run build
 ### Debugging
 
 The server logs to stderr, so you can see diagnostic messages while the MCP protocol uses stdout.
+
+---
 
 ## Use Cases
 
@@ -328,6 +453,8 @@ User: "Skip this song"
 AI: Uses spotify_next
 ```
 
+---
+
 ## Contributing
 
 Contributions are welcome! This server follows the MCP specification and uses:
@@ -336,15 +463,22 @@ Contributions are welcome! This server follows the MCP specification and uses:
 - ESLint for code quality
 - Zod for schema validation
 - Axios for HTTP requests
+- Vitest for testing
+
+---
 
 ## License
 
 MIT License - see LICENSE file for details
 
+---
+
 ## Acknowledgments
 
 - Built with the [Model Context Protocol SDK](https://github.com/modelcontextprotocol/sdk)
 - Uses the [Spotify Web API](https://developer.spotify.com/documentation/web-api)
+
+---
 
 ## Support
 
@@ -359,4 +493,8 @@ For bugs or feature requests, please open an issue on GitHub.
 
 ---
 
-**Built with ❤️ for the MCP community and dynamic HUD enthusiasts!**
+<div align="center">
+
+**Built for the MCP community and dynamic HUD enthusiasts**
+
+</div>

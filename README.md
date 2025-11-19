@@ -1,10 +1,10 @@
 # Spotify MCP Server
 
-A comprehensive, production-ready Model Context Protocol (MCP) server for Spotify that provides **49 granular tools** perfect for building dynamic HUDs, music visualizers, and AI-powered music control interfaces.
+A comprehensive, production-ready Model Context Protocol (MCP) server for Spotify that provides **51 granular tools** perfect for building dynamic HUDs, music visualizers, and AI-powered music control interfaces.
 
 ## Features
 
-- 🎵 **14 Granular Track Info Tools** - Individual tools for artist, track name, album, duration, progress, time remaining, artwork, and more
+- 🎵 **16 Granular Track Info Tools** - Individual tools for artist, track name, album, duration, progress, time remaining, artwork, and more
 - 🔊 **6 Device Management Tools** - Get device name, type, volume, ID, and active status individually
 - ⏯️ **5 Playback State Tools** - Individual tools for play state, shuffle, repeat mode, and context
 - 🎛️ **7 Playback Control Tools** - Play, pause, next, previous, seek, shuffle, and repeat
@@ -14,7 +14,7 @@ A comprehensive, production-ready Model Context Protocol (MCP) server for Spotif
 - 🎼 **3 Queue Management Tools** - View queue, add tracks, and see recently played
 - 🔧 **2 Volume & Device Control Tools** - Set volume and transfer playback
 
-**Total: 49 Tools** designed for maximum flexibility and HUD customizability!
+**Total: 51 Tools** designed for maximum flexibility and HUD customizability!
 
 ## Why Granular Tools?
 
@@ -138,7 +138,7 @@ Once configured, restart your MCP client and you'll have access to all 49 tools!
 
 ## Complete Tool Reference
 
-### 🎵 Granular Track Info Tools (14)
+### 🎵 Granular Track Info Tools (16)
 
 | Tool | Returns | Perfect For |
 |------|---------|-------------|

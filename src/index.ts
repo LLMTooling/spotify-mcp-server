@@ -759,12 +759,12 @@ async function main() {
 ╚════════════════════════════════════════════════════════════╝
 
 ✓ Server running on stdio
-✓ 49 tools available
+✓ 51 tools available
 ✓ Ready for dynamic HUD integration
 
 Tools categories:
   • Bulk State Tools (2)
-  • Granular Track Info (14)
+  • Granular Track Info (16)
   • Granular Device Info (6)
   • Granular Playback State (5)
   • Playback Control (7)

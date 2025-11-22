@@ -452,22 +452,3 @@ AI: Uses spotify_next
 MIT License - see LICENSE file for details
 
 </div>
-
----
-
-<div align="center">
-
-## Acknowledgments
-
-- Built with the [Model Context Protocol SDK](https://github.com/modelcontextprotocol/sdk)
-- Uses the [Spotify Web API](https://developer.spotify.com/documentation/web-api)
-
-</div>
-
----
-
-<div align="center">
-
-**Built for the MCP community and dynamic HUD enthusiasts**
-
-</div>

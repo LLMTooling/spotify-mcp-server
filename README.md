@@ -6,10 +6,11 @@
 
 Provides 51 granular tools perfect for building dynamic HUDs, music visualizers, and AI-powered music control interfaces
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue)](https://www.typescriptlang.org/)
-[![MCP SDK](https://img.shields.io/badge/MCP%20SDK-1.0.1-purple)](https://github.com/modelcontextprotocol/sdk)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18-brightgreen?style=for-the-badge)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue?style=for-the-badge)](https://www.typescriptlang.org/)
+[![MCP SDK](https://img.shields.io/badge/MCP%20SDK-1.0.1-purple?style=for-the-badge)](https://github.com/modelcontextprotocol/sdk)
+[![Spotify WebAPI](https://img.shields.io/badge/Spotify-WebAPI-green?style=for-the-badge)](https://developer.spotify.com/documentation/web-api)
 
 </div>
 

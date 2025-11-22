@@ -90,92 +90,29 @@ Instead of parsing large JSON responses, each tool returns exactly what you need
 
 ---
 
+<div align="center">
+
 ## Installation
 
-### 1. Prerequisites
+</div>
 
-- Node.js 18+ installed
-- A Spotify account (Premium recommended for full playback control)
-- Spotify Developer App credentials
+<div align="center">
 
-### 2. Get Spotify API Credentials
+| Step | Instructions |
+|:---:|:---|
+| **1. Prerequisites** | • Node.js 18+ installed<br>• Spotify Account (Premium recommended)<br>• Spotify Developer App credentials |
+| **2. Get Credentials** | 1. Go to [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)<br>2. Create a new app<br>3. Note your **Client ID** and **Client Secret**<br>4. Add `http://localhost:8888/callback` to Redirect URIs |
+| **3. Install** | `npm install` |
+| **4. Configure** | Copy example env: `cp .env.example .env`<br><br>Edit `.env` with credentials:<br>`SPOTIFY_CLIENT_ID=your_id`<br>`SPOTIFY_CLIENT_SECRET=your_secret`<br>`SPOTIFY_REDIRECT_URI=http://localhost:8888/callback` |
+| **5. Authenticate** | `npm run auth`<br>*(Opens browser to log in and saves tokens)* |
+| **6. Build** | `npm run build` |
+| **7. Configure Client** | Add to `claude_desktop_config.json`:<br><pre>{<br>  "mcpServers": {<br>    "spotify": {<br>      "command": "node",<br>      "args": ["/PATH/TO/dist/index.js"],<br>      "env": { ... }<br>    }<br>  }<br>}</pre> |
 
-1. Go to [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
-2. Create a new app
-3. Note your **Client ID** and **Client Secret**
-4. Add `http://localhost:8888/callback` to your app's Redirect URIs
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Configure Environment
-
-Copy the example environment file and add your credentials:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and add your credentials:
-
-```ini
-SPOTIFY_CLIENT_ID=your_client_id_here
-SPOTIFY_CLIENT_SECRET=your_client_secret_here
-SPOTIFY_REDIRECT_URI=http://localhost:8888/callback
-```
-
-### 5. Authenticate with Spotify
-
-Run the authentication script (only needed once):
-
-```bash
-npm run auth
-```
-
-This will:
-- Open your browser
-- Prompt you to log in to Spotify
-- Save your tokens to `spotify-tokens.json`
-- Automatically refresh tokens as needed
-
-### 6. Build the Server
-
-```bash
-npm run build
-```
-
-### 7. Configure Your MCP Client
-
-#### For Claude Desktop
-
-Add to your `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "spotify": {
-      "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/spotify-mcp-server/dist/index.js"],
-      "env": {
-        "SPOTIFY_CLIENT_ID": "your_client_id",
-        "SPOTIFY_CLIENT_SECRET": "your_client_secret"
-      }
-    }
-  }
-}
-```
-
-#### For Other MCP Clients
-
-Use stdio transport with the command:
-```bash
-node /path/to/spotify-mcp-server/dist/index.js
-```
+</div>
 
 ---
+
+<div align="center">
 
 ## Usage
 
@@ -183,22 +120,21 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 ### Example Queries
 
-**For Dynamic HUDs:**
-- "What's the current track name?" → Uses `spotify_get_track_name`
-- "Get the artist" → Uses `spotify_get_artist_name`
-- "What's the time remaining?" → Uses `spotify_get_time_remaining_formatted`
-- "What's the playback progress percentage?" → Uses `spotify_get_track_progress_percentage`
-- "Is music playing?" → Uses `spotify_is_playing`
+| Category | User Query | Tool Used |
+|:---:|:---|:---|
+| **Dynamic HUDs** | "What's the current track name?" | `spotify_get_track_name` |
+| | "Get the artist" | `spotify_get_artist_name` |
+| | "What's the time remaining?" | `spotify_get_time_remaining_formatted` |
+| | "What's the playback progress percentage?" | `spotify_get_track_progress_percentage` |
+| | "Is music playing?" | `spotify_is_playing` |
+| **Playback Control** | "Pause the music" | `spotify_pause` |
+| | "Skip to the next song" | `spotify_next` |
+| | "Set volume to 50%" | `spotify_set_volume` |
+| | "Enable shuffle" | `spotify_set_shuffle` |
+| **Discovery** | "Search for tracks by The Beatles" | `spotify_search` |
+| | "Add this song to my library" | `spotify_save_track` |
 
-**For Playback Control:**
-- "Pause the music" → Uses `spotify_pause`
-- "Skip to the next song" → Uses `spotify_next`
-- "Set volume to 50%" → Uses `spotify_set_volume`
-- "Enable shuffle" → Uses `spotify_set_shuffle`
-
-**For Discovery:**
-- "Search for tracks by The Beatles" → Uses `spotify_search`
-- "Add this song to my library" → Uses `spotify_save_track`
+</div>
 
 ---
 
@@ -208,7 +144,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Bulk State Tools (2)
+
+</div>
 
 <div align="center">
 
@@ -219,7 +159,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Granular Track Info Tools (16)
+
+</div>
 
 <div align="center">
 
@@ -244,7 +188,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Granular Device Tools (6)
+
+</div>
 
 <div align="center">
 
@@ -259,7 +207,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Granular Playback State Tools (5)
+
+</div>
 
 <div align="center">
 
@@ -273,7 +225,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Playback Control Tools (7)
+
+</div>
 
 <div align="center">
 
@@ -289,7 +245,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Volume & Device Control Tools (2)
+
+</div>
 
 <div align="center">
 
@@ -300,7 +260,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Queue Management Tools (3)
+
+</div>
 
 <div align="center">
 
@@ -312,7 +276,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Search & Discovery Tools (5)
+
+</div>
 
 <div align="center">
 
@@ -326,7 +294,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 </div>
 
+<div align="center">
+
 ### Library Management Tools (5)
+
+</div>
 
 <div align="center">
 
@@ -342,7 +314,11 @@ Once configured, restart your MCP client and you'll have access to all 51 tools!
 
 ---
 
+<div align="center">
+
 ## Architecture
+
+</div>
 
 ```
 spotify-mcp-server/
@@ -363,60 +339,66 @@ spotify-mcp-server/
 
 ---
 
+<div align="center">
+
 ## Token Management
 
-- Tokens are stored in `spotify-tokens.json` (automatically created)
-- Access tokens are **automatically refreshed** when they expire
-- You only need to run `npm run auth` once (or if tokens are revoked)
-- Tokens persist across server restarts
+| Token Details |
+|:---|
+| Tokens are stored in `spotify-tokens.json` (automatically created) |
+| Access tokens are **automatically refreshed** when they expire |
+| You only need to run `npm run auth` once (or if tokens are revoked) |
+| Tokens persist across server restarts |
+
+</div>
 
 ---
+
+<div align="center">
 
 ## Error Handling
 
 The server provides clear, actionable error messages:
 
-- **401 Unauthorized** → Re-run `npm run auth`
-- **403 Forbidden** → Feature may require Spotify Premium
-- **404 Not Found** → No active device or track
-- **429 Rate Limit** → Too many requests, wait a moment
+| Error Code | Meaning |
+|:---:|:---|
+| **401 Unauthorized** | Re-run `npm run auth` |
+| **403 Forbidden** | Feature may require Spotify Premium |
+| **404 Not Found** | No active device or track |
+| **429 Rate Limit** | Too many requests, wait a moment |
+
+</div>
 
 ---
+
+<div align="center">
 
 ## Development
 
-### Run Tests
+| Task | Command |
+|:---:|:---|
+| **Run Tests** | `npm test` (all)<br>`npm run test:watch` (watch mode)<br>`npm run test:coverage` (report) |
+| **Run Linter** | `npm run lint` |
+| **Clean Build** | `npm run clean && npm run build` |
+| **Debugging** | Server logs to stderr |
 
-```bash
-npm test              # Run all tests
-npm run test:watch    # Watch mode
-npm run test:coverage # Coverage report
-```
-
-### Run Linter
-
-```bash
-npm run lint
-```
-
-### Clean Build
-
-```bash
-npm run clean
-npm run build
-```
-
-### Debugging
-
-The server logs to stderr, so you can see diagnostic messages while the MCP protocol uses stdout.
+</div>
 
 ---
 
+<div align="center">
+
 ## Use Cases
+
+</div>
+
+<div align="center">
 
 ### Dynamic HUD Applications
 
 Perfect for creating real-time music displays:
+
+</div>
 
 ```javascript
 // Get individual values for your HUD components
@@ -428,9 +410,13 @@ const isPlaying = await callTool("spotify_is_playing");
 const albumArt = await callTool("spotify_get_album_art_url");
 ```
 
+<div align="center">
+
 ### Music Visualizers
 
 Get precise timing and state info:
+
+</div>
 
 ```javascript
 const progressMs = await callTool("spotify_get_track_progress_ms");
@@ -438,9 +424,13 @@ const durationMs = await callTool("spotify_get_track_duration_ms");
 const isPlaying = await callTool("spotify_is_playing");
 ```
 
+<div align="center">
+
 ### AI Music Assistants
 
 Natural language control:
+
+</div>
 
 ```
 User: "What's playing?"
@@ -455,41 +445,24 @@ AI: Uses spotify_next
 
 ---
 
-## Contributing
-
-Contributions are welcome! This server follows the MCP specification and uses:
-
-- TypeScript with strict mode
-- ESLint for code quality
-- Zod for schema validation
-- Axios for HTTP requests
-- Vitest for testing
-
----
+<div align="center">
 
 ## License
 
 MIT License - see LICENSE file for details
 
+</div>
+
 ---
+
+<div align="center">
 
 ## Acknowledgments
 
 - Built with the [Model Context Protocol SDK](https://github.com/modelcontextprotocol/sdk)
 - Uses the [Spotify Web API](https://developer.spotify.com/documentation/web-api)
 
----
-
-## Support
-
-For issues, please check:
-
-1. Your Spotify credentials are correct in `.env`
-2. You've run `npm run auth` and authenticated successfully
-3. You have an active Spotify device (desktop app, mobile, web player, etc.)
-4. Your Spotify account has the necessary permissions (Premium for some features)
-
-For bugs or feature requests, please open an issue on GitHub.
+</div>
 
 ---
 

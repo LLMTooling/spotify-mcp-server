@@ -444,11 +444,3 @@ AI: Uses spotify_next
 ```
 
 ---
-
-<div align="center">
-
-## License
-
-MIT License - see LICENSE file for details
-
-</div>

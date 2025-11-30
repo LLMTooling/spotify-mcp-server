@@ -2,7 +2,7 @@
 
 # Spotify MCP Server
 
-**A comprehensive, production-ready Model Context Protocol (MCP) server for Spotify**
+**A comprehensive Model Context Protocol (MCP) server for Spotify**
 
 Provides 51 granular tools perfect for building dynamic HUDs, music visualizers, and AI-powered music control interfaces
 
